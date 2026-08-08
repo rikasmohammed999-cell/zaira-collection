@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Zaira Collection</title>
+
+
+<style>
+
+/* ================================
+   BASIC
+================================ */
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f7f7f7;
+    color:#222;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none !important;
+}
+
+
+/* ================================
+   HEADER
+================================ */
+
+header{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:25px 10px;
+}
+
+header h1{
+    margin:0;
+    font-size:30px;
+}
+
+header p{
+    margin:7px 0 0;
+}
+
+
+/* ================================
+   NAVIGATION
+================================ */
+
+nav{
+    background:white;
+    padding:10px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 2px 8px #ccc;
+}
+
+nav button{
+    border:0;
+    background:#222;
+    color:white;
+    padding:10px 13px;
+    margin:4px;
+    border-radius:6px;
+}
+
+
+/* ================================
+   CONTAINER
+================================ */
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+}
+
+
+/* ================================
+   SEARCH
+================================ */
+
+.search{
+    width:100%;
+    padding:13px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    margin-bottom:20px;
+}
+
+
+/* ================================
+   PRODUCTS
+================================ */
+
+.products{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(170px,1fr));
+    gap:15px;
+}
+
+.product{
+    background:white;
+    padding:12px;
+    border-radius:10px;
+    box-shadow:0 2px 8px #ddd;
+}
+
+.product img{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.product h3{
+    margin:10px 0 5px;
+}
+
+.price{
+    font-size:18px;
+    font-weight:bold;
+}
+
+.buy-btn{
+    width:100%;
+    border:0;
+    padding:11px;
+    background:green;
+    color:white;
+    border-radius:6px;
+}
+
+
+/* ================================
+   SECTIONS
+================================ */
+
+.section{
+    background:white;
+    margin-top:25px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px #ddd;
+}
+
+
+/* ================================
+   FORMS
+================================ */
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:11px;
+    margin:7px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+.main-btn{
+    background:#222;
+    color:white;
+    border:0;
+    padding:11px 18px;
+    border-radius:6px;
+}
+
+
+/* ================================
+   CART
+================================ */
+
+.cart-item{
+    border-bottom:1px solid #ddd;
+    padding:12px 0;
+}
+
+.cart-item button{
+    border:0;
+    background:#c00;
+    color:white;
+    padding:6px 10px;
+    border-radius:5px;
+}
+
+
+/* ================================
+   ADMIN
+================================ */
+
+.admin-product{
+    border:1px solid #ddd;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+}
+
+.admin-product img{
+    width:90px;
+    height:90px;
+    object-fit:cover;
+    border-radius:6px;
+}
+
+.delete-btn{
+    background:#c00;
+    color:white;
+    border:0;
+    padding:8px 12px;
+    border-radius:5px;
+}
+
+.edit-btn{
+    background:#444;
+    color:white;
+    border:0;
+    padding:8px 12px;
+    border-radius:5px;
+}
+
+.order-box{
+    border:1px solid #ddd;
+    padding:15px;
+    margin:12px 0;
+    border-radius:8px;
+}
+
+
+/* ================================
+   FOOTER
+================================ */
+
+footer{
+    margin-top:40px;
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================================
+     HEADER
+================================ -->
+
+<header>
+
+<h1>🛍️ Zaira Collection</h1>
+
+<p>Ladies & Kids Collection</p>
+
+<p>💵 Cash on Delivery Available</p>
+
+</header>
+
+
+<!-- ================================
+     NAVIGATION
+================================ -->
+
+<nav>
+
+<button onclick="showShop('all')">
+🏠 Home
+</button>
+
+<button onclick="showShop('ladies')">
+👩 Ladies
+</button>
+
+<button onclick="showShop('kids')">
+👶 Kids
+</button>
+
+<button onclick="showCart()">
+🛒 Cart (<span id="cartCount">0</span>)
+</button>
+
+<button onclick="openAdmin()">
+🔐 Admin
+</button>
+
+</nav>
+
+
+<div class="container">
+
+
+<!-- ================================
+     SHOP
+================================ -->
+
+<div id="shopSection">
+
+<h2>🛍️ Our Products</h2>
+
+<input
+class="search"
+id="searchBox"
+type="search"
+placeholder="🔍 Search products..."
+oninput="searchProducts()">
+
+<div
+id="products"
+class="products">
+</div>
+
+</div>
+
+
+<!-- ================================
+     CART
+================================ -->
+
+<div
+id="cartSection"
+class="section hidden">
+
+<h2>🛒 Your Cart</h2>
+
+<div id="cartItems"></div>
+
+<h3 id="cartTotal">
+Total: Rs. 0
+</h3>
+
+<hr>
+
+<h3>📦 Cash on Delivery</h3>
+
+<input
+id="customerName"
+type="text"
+placeholder="Customer Name">
+
+<input
+id="customerPhone"
+type="tel"
+placeholder="Phone Number">
+
+<textarea
+id="customerAddress"
+rows="4"
+placeholder="Delivery Address"></textarea>
+
+<button
+class="main-btn"
+onclick="placeOrder()">
+
+✅ Place COD Order
+
+</button>
+
+</div>
+
+
+<!-- ================================
+     ADMIN
+================================ -->
+
+<div
+id="adminSection"
+class="section hidden">
+
+<h2>🔐 Zaira Collection Admin</h2>
+
+
+<!-- LOGIN -->
+
+<div id="loginBox">
+
+<p>
+Admin password enter செய்யுங்கள்.
+</p>
+
+<input
+id="adminPassword"
+type="password"
+placeholder="Admin Password">
+
+<button
+class="main-btn"
+onclick="adminLogin()">
+
+🔓 Login
+
+</button>
+
+</div>
+
+
+<!-- ADMIN PANEL -->
+
+<div
+id="adminPanel"
+class="hidden">
+
+
+<h3>➕ Add New Product</h3>
+
+
+<input
+id="productName"
+type="text"
+placeholder="Product Name">
+
+
+<input
+id="productPrice"
+type="number"
+placeholder="Price in Rs.">
+
+
+<select id="productCategory">
+
+<option value="ladies">
+👩 Ladies
+</option>
+
+<option value="kids">
+👶 Kids
+</option>
+
+</select>
+
+
+<input
+id="productStock"
+type="number"
+placeholder="Stock Quantity">
+
+
+<label>
+📷 Product Photo
+</label>
+
+<input
+id="productPhoto"
+type="file"
+accept="image/*">
+
+
+<img
+id="photoPreview"
+class="hidden"
+style="
+width:150px;
+height:150px;
+object-fit:cover;
+border-radius:8px;
+margin:10px 0;
+">
+
+
+<br>
+
+
+<button
+class="main-btn"
+onclick="addProduct()">
+
+➕ Add Product
+
+</button>
+
+
+<hr>
+
+
+<h3>📦 Manage Products</h3>
+
+<div id="adminProducts"></div>
+
+
+<hr>
+
+
+<h3>📋 Customer Orders</h3>
+
+<div id="orders"></div>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================================
+     FOOTER
+================================ -->
+
+<footer>
+
+<h3>Zaira Collection</h3>
+
+<p>Ladies & Kids Products</p>
+
+<p>💵 Cash on Delivery</p>
+
+<p>📱 WhatsApp Orders</p>
+
+<p>© 2026 Zaira Collection</p>
+
+</footer>
+
+
+
+<script>
+
+
+/* ==================================
+   SHOP SETTINGS
+================================== */
+
+
+/*
+   ADMIN PASSWORD
+*/
+
+const ADMIN_PASSWORD = "1996";
+
+
+/*
+   YOUR WHATSAPP NUMBER
+
+   Already added:
+   94763780011
+*/
+
+const WHATSAPP_NUMBER = "94763780011";
+
+
+/* ==================================
+   PRODUCTS
+================================== */
+
+let products =
+JSON.parse(
+    localStorage.getItem("zairaProducts")
+) || [
+
+{
+    id:1,
+
+    name:"Ladies Dress",
+
+    price:2500,
+
+    category:"ladies",
+
+    stock:10,
+
+    image:
+    "https://via.placeholder.com/500x500?text=Ladies+Dress"
+},
+
+{
+    id:2,
+
+    name:"Kids Dress",
+
+    price:1800,
+
+    category:"kids",
+
+    stock:10,
+
+    image:
+    "https://via.placeholder.com/500x500?text=Kids+Dress"
+}
+
+];
+
+
+let cart=[];
+
+let currentCategory="all";
+
+let selectedImage="";
+
+let editingProductId=null;
+
+
+/* ==================================
+   SAVE PRODUCTS
+================================== */
+
+function saveProducts(){
+
+    localStorage.setItem(
+        "zairaProducts",
+        JSON.stringify(products)
+    );
+
+}
+
+
+/* ==================================
+   SHOW SHOP
+================================== */
+
+function showShop(category="all"){
+
+    currentCategory=category;
+
+
+    document
+    .getElementById("shopSection")
+    .classList.remove("hidden");
+
+
+    document
+    .getElementById("cartSection")
+    .classList.add("hidden");
+
+
+    document
+    .getElementById("adminSection")
+    .classList.add("hidden");
+
+
+    displayProducts();
+
+}
+
+
+/* ==================================
+   DISPLAY PRODUCTS
+================================== */
+
+function displayProducts(){
+
+    const box=
+    document.getElementById("products");
+
+    box.innerHTML="";
+
+
+    let list=products;
+
+
+    if(currentCategory!=="all"){
+
+        list=
+        products.filter(
+            p=>p.category===currentCategory
+        );
+
+    }
+
+
+    const search=
+    document
+    .getElementById("searchBox")
+    .value
+    .toLowerCase();
+
+
+    if(search){
+
+        list=
+        list.filter(
+            p=>
+            p.name
+            .toLowerCase()
+            .includes(search)
+        );
+
+    }
+
+
+    if(list.length===0){
+
+        box.innerHTML=
+        "<p>No products found.</p>";
+
+        return;
+
+    }
+
+
+    list.forEach(product=>{
+
+        box.innerHTML+=`
+
+        <div class="product">
+
+            <img
+            src="${product.image}"
+            alt="${product.name}">
+
+            <h3>
+                ${product.name}
+            </h3>
+
+            <p class="price">
+                Rs. ${product.price}
+            </p>
+
+            <p>
+                Stock: ${product.stock}
+            </p>
+
+            <button
+            class="buy-btn"
+            onclick="addToCart(${product.id})"
+            ${product.stock<=0?"disabled":""}>
+
+            🛒 Add to Cart
+
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+
+/* ==================================
+   SEARCH
+================================== */
+
+function searchProducts(){
+
+    displayProducts();
+
+}
+
+
+/* ==================================
+   ADD TO CART
+================================== */
+
+function addToCart(id){
+
+    const product=
+    products.find(
+        p=>p.id===id
+    );
+
+
+    if(!product){
+
+        return;
+
+    }
+
+
+    if(product.stock<=0){
+
+        alert(
+            "❌ This product is out of stock."
+        );
+
+        return;
+
+    }
+
+
+    const existing=
+    cart.find(
+        item=>item.id===id
+    );
+
+
+    if(existing){
+
+        if(existing.quantity>=product.stock){
+
+            alert(
+                "❌ No more stock available."
+            );
+
+            return;
+
+        }
+
+        existing.quantity++;
+
+    }
+
+    else{
+
+        cart.push({
+
+            id:product.id,
+
+            name:product.name,
+
+            price:product.price,
+
+            image:product.image,
+
+            quantity:1
+
+        });
+
+    }
+
+
+    updateCartCount();
+
+    alert(
+        "✅ Product added to cart."
+    );
+
+}
+
+
+/* ==================================
+   CART COUNT
+================================== */
+
+function updateCartCount(){
+
+    let count=0;
+
+
+    cart.forEach(
+        item=>{
+            count+=item.quantity;
+        }
+    );
+
+
+    document
+    .getElementById("cartCount")
+    .innerText=count;
+
+}
+
+
+/* ==================================
+   SHOW CART
+================================== */
+
+function showCart(){
+
+    document
+    .getElementById("shopSection")
+    .classList.add("hidden");
+
+
+    document
+    .getElementById("adminSection")
+    .classList.add("hidden");
+
+
+    document
+    .getElementById("cartSection")
+    .classList.remove("hidden");
+
+
+    displayCart();
+
+}
+
+
+/* ==================================
+   DISPLAY CART
+================================== */
+
+function displayCart(){
+
+    const box=
+    document.getElementById("cartItems");
+
+    box.innerHTML="";
+
+
+    let total=0;
+
+
+    if(cart.length===0){
+
+        box.innerHTML=
+        "<p>Your cart is empty.</p>";
+
+
+        document
+        .getElementById("cartTotal")
+        .innerText=
+        "Total: Rs. 0";
+
+
+        return;
+
+    }
+
+
+    cart.forEach(
+        (item,index)=>{
+
+            const itemTotal=
+            item.price*
+            item.quantity;
+
+
+            total+=itemTotal;
+
+
+            box.innerHTML+=`
+
+            <div class="cart-item">
+
+                <b>
+                    ${item.name}
+                </b>
+
+                <br>
+
+                Rs. ${item.price}
+
+                × ${item.quantity}
+
+                = Rs. ${itemTotal}
+
+                <br><br>
+
+                <button
+                onclick="changeQuantity(${index},-1)">
+                −
+                </button>
+
+                <button
+                onclick="changeQuantity(${index},1)">
+                +
+                </button>
+
+                <button
+                onclick="removeFromCart(${index})">
+                ❌ Remove
+                </button>
+
+            </div>
+
+            `;
+
+        }
+    );
+
+
+    document
+    .getElementById("cartTotal")
+    .innerText=
+    "Total: Rs. "+total;
+
+}
+
+
+/* ==================================
+   CHANGE QUANTITY
+================================== */
+
+function changeQuantity(index,change){
+
+    const item=cart[index];
+
+
+    const product=
+    products.find(
+        p=>p.id===item.id
+    );
+
+
+    if(change>0 &&
+       item.quantity>=product.stock){
+
+        alert(
+            "❌ No more stock available."
+        );
+
+        return;
+
+    }
+
+
+    item.quantity+=change;
+
+
+    if(item.quantity<=0){
+
+        cart.splice(index,1);
+
+    }
+
+
+    updateCartCount();
+
+    displayCart();
+
+}
+
+
+/* ==================================
+   REMOVE CART
+================================== */
+
+function removeFromCart(index){
+
+    cart.splice(index,1);
+
+    updateCartCount();
+
+    displayCart();
+
+}
+
+
+/* ==================================
+   PLACE COD ORDER
+================================== */
+
+function placeOrder(){
+
+    if(cart.length===0){
+
+        alert(
+            "❌ Your cart is empty."
+        );
+
+        return;
+
+    }
+
+
+    const name=
+    document
+    .getElementById("customerName")
+    .value.trim();
+
+
+    const phone=
+    document
+    .getElementById("customerPhone")
+    .value.trim();
+
+
+    const address=
+    document
+    .getElementById("customerAddress")
+    .value.trim();
+
+
+    if(
+        !name ||
+        !phone ||
+        !address
+    ){
+
+        alert(
+            "Please fill all customer details."
+        );
+
+        return;
+
+    }
+
+
+    let total=0;
+
+
+    cart.forEach(item=>{
+
+        total+=
+        item.price*
+        item.quantity;
+
+    });
+
+
+    const orderId=
+    "ZC"+Date.now();
+
+
+    const order={
+
+        id:orderId,
+
+        customerName:name,
+
+        phone:phone,
+
+        address:address,
+
+        items:
+        JSON.parse(
+            JSON.stringify(cart)
+        ),
+
+        total:total,
+
+        payment:
+        "Cash on Delivery",
+
+        date:
+        new Date()
+        .toLocaleString()
+
+    };
+
+
+    let orders=
+    JSON.parse(
+        localStorage.getItem(
+            "zairaOrders"
+        )
+    ) || [];
+
+
+    orders.push(order);
+
+
+    localStorage.setItem(
+        "zairaOrders",
+        JSON.stringify(orders)
+    );
+
+
+    /*
+       REDUCE STOCK
+    */
+
+    cart.forEach(item=>{
+
+        const product=
+        products.find(
+            p=>p.id===item.id
+        );
+
+
+        if(product){
+
+            product.stock-=
+            item.quantity;
+
+        }
+
+    });
+
+
+    saveProducts();
+
+
+    /*
+       WHATSAPP MESSAGE
+    */
+
+    let message=
+    "🛍️ *Zaira Collection Order*%0A%0A";
+
+
+    message+=
+    "*Order ID:* "+
+    orderId+
+    "%0A";
+
+
+    message+=
+    "*Customer:* "+
+    name+
+    "%0A";
+
+
+    message+=
+    "*Phone:* "+
+    phone+
+    "%0A";
+
+
+    message+=
+    "*Address:* "+
+    address+
+    "%0A%0A";
+
+
+    message+=
+    "*Products:*%0A";
+
+
+    cart.forEach(item=>{
+
+        message+=
+        "• "+
+        item.name+
+        " × "+
+        item.quantity+
+        " = Rs. "+
+        (item.price*
+        item.quantity)+
+        "%0A";
+
+    });
+
+
+    message+=
+    "%0A*Total: Rs. "+
+    total+
+    "*%0A";
+
+
+    message+=
+    "*Payment: Cash on Delivery*";
+
+
+    /*
+       SAVE BEFORE WHATSAPP
+    */
+
+    alert(
+        "✅ Order placed successfully!\n\n"+
+        "Order ID: "+
+        orderId+
+        "\nTotal: Rs. "+
+        total
+    );
+
+
+    /*
+       OPEN WHATSAPP
+    */
+
+    const whatsappURL=
+    "https://wa.me/"+
+    WHATSAPP_NUMBER+
+    "?text="+
+    message;
+
+
+    window.open(
+        whatsappURL,
+        "_blank"
+    );
+
+
+    /*
+       CLEAR CART
+    */
+
+    cart=[];
+
+
+    updateCartCount();
+
+    displayCart();
+
+    displayProducts();
+
+}
+
+
+/* ==================================
+   OPEN ADMIN
+================================== */
+
+function openAdmin(){
+
+    document
+    .getElementById("shopSection")
+    .classList.add("hidden");
+
+
+    document
+    .getElementById("cartSection")
+    .classList.add("hidden");
+
+
+    document
+    .getElementById("adminSection")
+    .classList.remove("hidden");
+
+}
+
+
+/* ==================================
+   ADMIN LOGIN
+================================== */
+
+function adminLogin(){
+
+    const password=
+    document
+    .getElementById("adminPassword")
+    .value;
+
+
+    if(password===ADMIN_PASSWORD){
+
+        document
+        .getElementById("loginBox")
+        .classList.add("hidden");
+
+
+        document
+        .getElementById("adminPanel")
+        .classList.remove("hidden");
+
+
+        displayAdminProducts();
+
+        displayOrders();
+
+    }
+
+    else{
+
+        alert(
+            "❌ Wrong password!"
+        );
+
+    }
+
+}
+
+
+/* ==================================
+   PHOTO PREVIEW
+================================== */
+
+document
+.getElementById("productPhoto")
+.addEventListener(
+    "change",
+    function(){
+
+        const file=
+        this.files[0];
+
+
+        if(!file){
+
+            return;
+
+        }
+
+
+        /*
+           Maximum 2 MB
+        */
+
+        if(file.size >
+           2*1024*1024){
+
+            alert(
+                "Photo size must be less than 2 MB."
+            );
+
+            this.value="";
+
+            return;
+
+        }
+
+
+        const reader=
+        new FileReader();
+
+
+        reader.onload=function(e){
+
+            selectedImage=
+            e.target.result;
+
+
+            const preview=
+            document
+            .getElementById(
+                "photoPreview"
+            );
+
+
+            preview.src=
+            selectedImage;
+
+
+            preview.classList
+            .remove("hidden");
+
+        };
+
+
+        reader.readAsDataURL(file);
+
+    }
+);
+
+
+/* ==================================
+   ADD PRODUCT
+================================== */
+
+function addProduct(){
+
+    const name=
+    document
+    .getElementById("productName")
+    .value.trim();
+
+
+    const price=
+    Number(
+        document
+        .getElementById("productPrice")
+        .value
+    );
+
+
+    const category=
+    document
+    .getElementById("productCategory")
+    .value;
+
+
+    const stock=
+    Number(
+        document
+        .getElementById("productStock")
+        .value
+    );
+
+
+    if(
+        !name ||
+        !price ||
+        !stock
+    ){
+
+        alert(
+            "Please fill product name, price and stock."
+        );
+
+        return;
+
+    }
+
+
+    if(!selectedImage){
+
+        alert(
+            "Please select a product photo."
+        );
+
+        return;
+
+    }
+
+
+    const newProduct={
+
+        id:Date.now(),
+
+        name:name,
+
+        price:price,
+
+        category:category,
+
+        stock:stock,
+
+        image:selectedImage
+
+    };
+
+
+    products.push(
+        newProduct
+    );
+
+
+    saveProducts();
+
+
+    clearProductForm();
+
+
+    displayAdminProducts();
+
+    displayProducts();
+
+
+    alert(
+        "✅ Product added successfully!"
+    );
+
+}
+
+
+/* ==================================
+   CLEAR PRODUCT FORM
+================================== */
+
+function clearProductForm(){
+
+    document
+    .getElementById("productName")
+    .value="";
+
+
+    document
+    .getElementById("productPrice")
+    .value="";
+
+
+    document
+    .getElementById("productStock")
+    .value="";
+
+
+    document
+    .getElementById("productPhoto")
+    .value="";
+
+
+    selectedImage="";
+
+
+    document
+    .getElementById("photoPreview")
+    .classList
+   
